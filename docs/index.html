@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP Tours Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>SP Tours Analytics Dashboard</h1>
+      <p>Live insights from cached JSON for bookings, revenue, customer ratings, and hotel performance.</p>
+    </header>
+
+    <p class="mapping">Assignment Mapping: Q11 = Booking/Revenue Visualizations, Q12 = Ratings/Feedback Dashboard</p>
+
+    <section class="kpis" id="kpiGrid"></section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="executive">Executive Summary</button>
+      <button class="tab" data-tab="q11">Q11 Booking and Revenue</button>
+      <button class="tab" data-tab="q12">Q12 Ratings and Feedback</button>
+      <button class="tab" data-tab="operations">Operations</button>
+    </nav>
+
+    <main>
+      <section class="tab-panel active" id="executive">
+        <h2>Executive Summary</h2>
+        <div class="grid two">
+          <div class="card"><div id="revenueTreemap" class="chart"></div></div>
+          <div class="card"><div id="topCustomersChart" class="chart"></div></div>
+        </div>
+        <div class="card">
+          <h3>Key Insights</h3>
+          <ul id="keyInsights"></ul>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="q11">
+        <h2>Q11. Booking and Revenue Intelligence</h2>
+        <div class="grid two">
+          <div class="card"><div id="bookingsDestinationChart" class="chart"></div></div>
+          <div class="card"><div id="monthlyBookingChart" class="chart"></div></div>
+        </div>
+        <div class="grid two">
+          <div class="card"><div id="transportMixChart" class="chart"></div></div>
+          <div class="card"><div id="revenuePaymentMethodChart" class="chart"></div></div>
+        </div>
+        <div class="card"><div id="monthlyRevenueChart" class="chart"></div></div>
+      </section>
+
+      <section class="tab-panel" id="q12">
+        <h2>Q12. Customer Ratings and Feedback Dashboard</h2>
+        <div class="grid two">
+          <div class="card"><div id="spendRatingScatter" class="chart"></div></div>
+          <div class="card"><div id="lowRatedHotelsChart" class="chart"></div></div>
+        </div>
+        <div class="card"><div id="monthlyRatingChart" class="chart"></div></div>
+        <div class="card">
+          <h3>Q12. Destination-Hotel Performance Table</h3>
+          <div class="table-wrap">
+            <table id="performanceTable">
+              <thead>
+                <tr>
+                  <th>Destination</th>
+                  <th>Hotel</th>
+                  <th>Avg Rating</th>
+                  <th>Feedback Count</th>
+                  <th>Avg Payment</th>
+                  <th>Trips</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="operations">
+        <h2>Operations</h2>
+        <div class="grid two">
+          <div class="card"><div id="statusByDestinationChart" class="chart"></div></div>
+          <div class="card"><div id="activitySpendChart" class="chart"></div></div>
+        </div>
+        <div class="card">
+          <h3>Top Customers (Operational Focus)</h3>
+          <div class="table-wrap">
+            <table id="topCustomersTable">
+              <thead>
+                <tr>
+                  <th>Customer ID</th>
+                  <th>Customer Name</th>
+                  <th>Total Spend</th>
+                  <th>Trips</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "booking_id":1,
+    "travel_plan_id":1,
+    "transport_type":"Flight",
+    "departure_date":"2024-04-21T00:00:00.000",
+    "return_date":"2024-04-26T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":2,
+    "travel_plan_id":2,
+    "transport_type":"Flight",
+    "departure_date":"2024-05-01T00:00:00.000",
+    "return_date":"2024-05-06T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":3,
+    "travel_plan_id":3,
+    "transport_type":"Flight",
+    "departure_date":"2024-05-11T00:00:00.000",
+    "return_date":"2024-05-16T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":4,
+    "travel_plan_id":4,
+    "transport_type":"Flight",
+    "departure_date":"2024-05-21T00:00:00.000",
+    "return_date":"2024-05-26T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":5,
+    "travel_plan_id":5,
+    "transport_type":"Flight",
+    "departure_date":"2024-05-31T00:00:00.000",
+    "return_date":"2024-06-05T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":6,
+    "travel_plan_id":6,
+    "transport_type":"Flight",
+    "departure_date":"2024-06-10T00:00:00.000",
+    "return_date":"2024-06-15T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":7,
+    "travel_plan_id":7,
+    "transport_type":"Flight",
+    "departure_date":"2024-06-20T00:00:00.000",
+    "return_date":"2024-06-25T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":8,
+    "travel_plan_id":8,
+    "transport_type":"Flight",
+    "departure_date":"2024-06-30T00:00:00.000",
+    "return_date":"2024-07-05T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":9,
+    "travel_plan_id":9,
+    "transport_type":"Flight",
+    "departure_date":"2024-07-10T00:00:00.000",
+    "return_date":"2024-07-15T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":10,
+    "travel_plan_id":10,
+    "transport_type":"Flight",
+    "departure_date":"2024-07-20T00:00:00.000",
+    "return_date":"2024-07-25T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":11,
+    "travel_plan_id":11,
+    "transport_type":"Flight",
+    "departure_date":"2024-07-30T00:00:00.000",
+    "return_date":"2024-08-04T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":12,
+    "travel_plan_id":12,
+    "transport_type":"Flight",
+    "departure_date":"2024-08-09T00:00:00.000",
+    "return_date":"2024-08-14T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":13,
+    "travel_plan_id":13,
+    "transport_type":"Flight",
+    "departure_date":"2024-08-19T00:00:00.000",
+    "return_date":"2024-08-24T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":14,
+    "travel_plan_id":14,
+    "transport_type":"Flight",
+    "departure_date":"2024-08-29T00:00:00.000",
+    "return_date":"2024-09-03T00:00:00.000",
+    "details":"Flight Details"
+  },
+  {
+    "booking_id":15,
+    "travel_plan_id":15,
+    "transport_type":"Flight",
+    "departure_date":"2024-09-08T00:00:00.000",
+    "return_date":"2024-09-13T00:00:00.000",
+    "details":"Flight Details"
+  }
+]
