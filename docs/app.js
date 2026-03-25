@@ -388,6 +388,25 @@ function chartLayout(title) {
   };
 }
 
+function renderChartFallback(divId, message) {
+  const el = document.getElementById(divId);
+  if (!el) return;
+  el.innerHTML = `<div style="color:#94a3b8;padding:20px;">${message}</div>`;
+}
+
+function safeNewPlot(divId, data, layout, config, emptyMessage = "No data available") {
+  try {
+    if (!Array.isArray(data) || data.length === 0) {
+      renderChartFallback(divId, emptyMessage);
+      return;
+    }
+    Plotly.newPlot(divId, data, layout, config);
+  } catch (err) {
+    console.error(`Chart render failed: ${divId}`, err);
+    renderChartFallback(divId, "Chart could not be rendered for current data.");
+  }
+}
+
 function renderCharts(payload) {
   const {
     bookingsDestination,
@@ -404,60 +423,68 @@ function renderCharts(payload) {
     activitySpend,
   } = payload;
 
-  Plotly.newPlot("revenueTreemap", [{
-    type: "treemap",
-    labels: revenueDestination.map((d) => d.destination),
-    parents: revenueDestination.map(() => "All Destinations"),
-    values: revenueDestination.map((d) => d.revenue),
-    marker: { colors: revenueDestination.map((d) => d.revenue), colorscale: "Blues" },
-  }], chartLayout("Revenue Share by Destination"), { responsive: true });
+  const rootLabel = "All Destinations";
+  const treemapLabels = [rootLabel, ...revenueDestination.map((d) => d.destination)];
+  const treemapParents = ["", ...revenueDestination.map(() => rootLabel)];
+  const treemapValues = [
+    revenueDestination.reduce((s, d) => s + toNumber(d.revenue), 0),
+    ...revenueDestination.map((d) => d.revenue),
+  ];
 
-  Plotly.newPlot("topCustomersChart", [{
+  safeNewPlot("revenueTreemap", revenueDestination.length ? [{
+    type: "treemap",
+    labels: treemapLabels,
+    parents: treemapParents,
+    values: treemapValues,
+    marker: { colors: treemapValues, colorscale: "Blues" },
+  }] : [], chartLayout("Revenue Share by Destination"), { responsive: true });
+
+  safeNewPlot("topCustomersChart", topCustomers.length ? [{
     type: "bar",
     x: topCustomers.slice(0, 8).map((d) => d.customer_name),
     y: topCustomers.slice(0, 8).map((d) => d.total_spend),
     marker: { color: topCustomers.slice(0, 8).map((d) => d.total_spend), colorscale: "Tealgrn" },
-  }], chartLayout("Top Customers by Spend"), { responsive: true });
+  }] : [], chartLayout("Top Customers by Spend"), { responsive: true });
 
-  Plotly.newPlot("bookingsDestinationChart", [{
+  safeNewPlot("bookingsDestinationChart", bookingsDestination.length ? [{
     type: "bar",
     x: bookingsDestination.map((d) => d.destination),
     y: bookingsDestination.map((d) => d.bookings),
     marker: { color: bookingsDestination.map((d) => d.bookings), colorscale: "Sunset" },
-  }], chartLayout("Q11: Bookings per Destination"), { responsive: true });
+  }] : [], chartLayout("Q11: Bookings per Destination"), { responsive: true });
 
-  Plotly.newPlot("monthlyBookingChart", [{
+  safeNewPlot("monthlyBookingChart", monthlyBookings.length ? [{
     type: "scatter",
     mode: "lines+markers",
     x: monthlyBookings.map((d) => d.month),
     y: monthlyBookings.map((d) => d.bookings),
     line: { color: "#60a5fa", width: 3 },
-  }], chartLayout("Q11: Monthly Booking Trend"), { responsive: true });
+  }] : [], chartLayout("Q11: Monthly Booking Trend"), { responsive: true });
 
-  Plotly.newPlot("transportMixChart", [{
+  safeNewPlot("transportMixChart", transportMix.length ? [{
     type: "pie",
     labels: transportMix.map((d) => d.transport_type),
     values: transportMix.map((d) => d.count),
     hole: 0.45,
-  }], { ...chartLayout("Q11: Transport Type Mix"), xaxis: undefined, yaxis: undefined }, { responsive: true });
+  }] : [], { ...chartLayout("Q11: Transport Type Mix"), xaxis: undefined, yaxis: undefined }, { responsive: true });
 
-  Plotly.newPlot("revenuePaymentMethodChart", [{
+  safeNewPlot("revenuePaymentMethodChart", revenuePayment.length ? [{
     type: "bar",
     x: revenuePayment.map((d) => d.payment_method),
     y: revenuePayment.map((d) => d.revenue),
     marker: { color: "#34d399" },
-  }], chartLayout("Q11: Revenue by Payment Method"), { responsive: true });
+  }] : [], chartLayout("Q11: Revenue by Payment Method"), { responsive: true });
 
-  Plotly.newPlot("monthlyRevenueChart", [{
+  safeNewPlot("monthlyRevenueChart", monthlyRevenue.length ? [{
     type: "scatter",
     mode: "lines",
     fill: "tozeroy",
     x: monthlyRevenue.map((d) => d.month),
     y: monthlyRevenue.map((d) => d.revenue),
     line: { color: "#f59e0b", width: 2 },
-  }], chartLayout("Q11: Monthly Revenue Trend"), { responsive: true });
+  }] : [], chartLayout("Q11: Monthly Revenue Trend"), { responsive: true });
 
-  Plotly.newPlot("spendRatingScatter", [{
+  safeNewPlot("spendRatingScatter", performance.length ? [{
     type: "scatter",
     mode: "markers",
     x: performance.map((d) => d.avg_payment || 0),
@@ -469,24 +496,24 @@ function renderCharts(payload) {
       colorscale: "Viridis",
       opacity: 0.8,
     },
-  }], chartLayout("Q12: Avg Spend vs Avg Rating by Destination/Hotel"), { responsive: true });
+  }] : [], chartLayout("Q12: Avg Spend vs Avg Rating by Destination/Hotel"), { responsive: true });
 
-  Plotly.newPlot("lowRatedHotelsChart", [{
+  safeNewPlot("lowRatedHotelsChart", lowHotels.length ? [{
     type: "bar",
     x: lowHotels.map((d) => d.hotel_name),
     y: lowHotels.map((d) => d.avg_rating || 0),
     marker: { color: "#ef4444" },
-  }], chartLayout("Q12: Lowest Rated Hotels (Needs Attention)"), { responsive: true });
+  }] : [], chartLayout("Q12: Lowest Rated Hotels (Needs Attention)"), { responsive: true });
 
-  Plotly.newPlot("monthlyRatingChart", [{
+  safeNewPlot("monthlyRatingChart", ratingTrend.length ? [{
     type: "scatter",
     mode: "lines+markers",
     x: ratingTrend.map((d) => d.month),
     y: ratingTrend.map((d) => d.avg_rating),
     line: { color: "#a78bfa", width: 3 },
-  }], chartLayout("Q12: Monthly Average Feedback Rating"), { responsive: true });
+  }] : [], chartLayout("Q12: Monthly Average Feedback Rating"), { responsive: true });
 
-  Plotly.newPlot("statusByDestinationChart", statusDestination.length ? statusDestination.reduce((acc, row) => {
+  const statusTraces = statusDestination.length ? statusDestination.reduce((acc, row) => {
     let s = acc.find((x) => x.name === row.status);
     if (!s) {
       s = { type: "bar", name: row.status, x: [], y: [] };
@@ -495,14 +522,15 @@ function renderCharts(payload) {
     s.x.push(row.destination);
     s.y.push(row.count);
     return acc;
-  }, []) : [], { ...chartLayout("Q12: Planned vs Completed Trips by Destination"), barmode: "group" }, { responsive: true });
+  }, []) : [];
+  safeNewPlot("statusByDestinationChart", statusTraces, { ...chartLayout("Q12: Planned vs Completed Trips by Destination"), barmode: "group" }, { responsive: true });
 
-  Plotly.newPlot("activitySpendChart", [{
+  safeNewPlot("activitySpendChart", activitySpend.length ? [{
     type: "funnel",
     y: activitySpend.map((d) => d.destination),
     x: activitySpend.map((d) => d.activity_spend),
     marker: { color: "#f97316" },
-  }], chartLayout("Activity/Attraction Spend by Destination"), { responsive: true });
+  }] : [], chartLayout("Activity/Attraction Spend by Destination"), { responsive: true });
 }
 
 async function main() {
