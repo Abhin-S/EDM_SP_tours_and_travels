@@ -466,7 +466,7 @@ function renderCharts(payload) {
     labels: transportMix.map((d) => d.transport_type),
     values: transportMix.map((d) => d.count),
     hole: 0.45,
-  }] : [], { ...chartLayout("Q11: Transport Type Mix"), xaxis: undefined, yaxis: undefined }, { responsive: true });
+  }] : [], chartLayout("Q11: Transport Type Mix"), { responsive: true });
 
   safeNewPlot("revenuePaymentMethodChart", revenuePayment.length ? [{
     type: "bar",
